@@ -1,0 +1,164 @@
+@extends('layouts.guest')
+
+@section('content')
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        header {
+            background: rgba(2, 79, 49, 0.85);
+            color: #fff;
+            padding: 5px 0;
+        }
+
+        .logo {
+            height: 50px;
+            display: block;
+            margin: auto;
+        }
+
+        .btn-custom {
+            background: rgba(2, 79, 49, 0.85);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .btn-custom:hover {
+            background: rgba(2, 79, 49, 0.85);
+            color: #fff;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 100%;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .content-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            padding-bottom: 30px;
+        }
+
+        .left-half {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .right-half {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .signup-link {
+            margin-top: 10px;
+        }
+
+        h6 a {
+            text-decoration: none;
+            color: rgba(2, 79, 49, 0.85);
+        }
+
+        h6 a:hover {
+            color: rgba(2, 79, 49, 0.7);
+        }
+        footer {
+            background: rgba(2, 79, 49, 0.85);
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            width: 100%;
+        }
+    </style>
+    <div class="container">
+        <header class="text-center">
+            <img src="{{ asset('img/logo.png') }}" alt="AA LOGO" class="logo">
+        </header>
+        <main class="content-wrapper mt-5">
+            <div class="row w-100">
+                <div class="col-md-5 left-half">
+                    <h1 class="center" style="font-weight:600; color:rgba(2, 79, 49, 0.85);">Create Account</h1>
+                    <h6 class="signup-link"><a href="{{ route('login') }}">Already have an account? Login</a></h6>
+                </div>
+                <div class="col-md-7 right-half">
+                    <div class="form-container col-md-7">
+                        <h2 class="center">Register</h2>
+                        <form action="{{ route('register') }}" method="POST">
+                            @csrf
+                            <div class="form-group">
+                                <label for="name" class="col-form-label text-md-right">{{ __('Name') }}</label>
+                                <div class="col-md-12">
+                                    <input id="name" type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus>
+                                    @error('name')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="col-form-label text-md-right">{{ __('E-Mail Address') }}</label>
+                                <div class="col-md-12">
+                                    <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
+                                    @error('email')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="password" class="col-form-label text-md-right">{{ __('Password') }}</label>
+                                <div class="col-md-12">
+                                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
+                                    @error('password')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="password-confirmation" class="col-form-label text-md-right">{{ __('Confirm Password') }}</label>
+                                <div class="col-md-12">
+                                    <input id="password-confirmation" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
+                                    @error('password_confirmation')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-custom btn-block">
+                                {{ __('Register') }}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer>
+            Copyright &copy; 2024
+          </footer>
+    </div>
+@endsection
